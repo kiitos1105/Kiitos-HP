@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --kiitos-blue: #3b82f6;
+  --kiitos-gold: #d6b16a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #fff;
+}
+
+body {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.22);
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px);
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 75%);
+}
+
+.video-fallback {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(59, 130, 246, 0.35), transparent 30%),
+    radial-gradient(circle at 78% 65%, rgba(214, 177, 106, 0.14), transparent 28%),
+    radial-gradient(circle at 20% 72%, rgba(255, 255, 255, 0.09), transparent 24%),
+    linear-gradient(135deg, #020203 0%, #101114 48%, #000 100%);
+}
+
+.luxury-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.luxury-card::before {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 0%), rgba(59, 130, 246, 0.34), transparent 35%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.04));
+  opacity: 0;
+  transition: opacity 260ms ease;
+  content: "";
+}
+
+.luxury-card:hover::before {
+  opacity: 1;
+}
+
+.ambient-shift {
+  animation: ambient-shift 12s ease-in-out infinite alternate;
+}
+
+.reveal {
+  animation: reveal-up 720ms ease both;
+}
+
+@keyframes ambient-shift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.82;
+  }
+  to {
+    transform: translate3d(2%, 1%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
